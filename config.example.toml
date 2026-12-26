@@ -1,0 +1,37 @@
+# DeskOS configuration template
+# Copy this file to config.toml before starting the server.
+
+[display]
+width = 800
+height = 480
+
+[server]
+bind_addr = "127.0.0.1:3000"
+
+[sim]
+ws_url = "ws://127.0.0.1:3000/ws"
+
+[weather]
+latitude = 51.5072
+longitude = -0.1276
+timezone = "Europe/London"
+poll_secs = 900
+
+[calendar]
+poll_secs = 900
+lookahead_days = 7
+
+# Optional structured logging settings (overridden by RUST_LOG env var)
+[logging]
+level = "info"     # trace | debug | info | warn | error
+format = "compact" # compact | json
+
+# Optional: private CalDAV accounts (e.g. Apple iCloud with an App-Specific Password
+# generated at https://account.apple.com). Repeat [[calendars]] for multiple accounts.
+#
+# [[calendars]]
+# name = "iCloud"
+# url = "https://caldav.icloud.com/"
+# username = "you@icloud.com"
+# password = "xxxx-xxxx-xxxx-xxxx"
+# include = ["Personal", "Work"] # Optional: case-insensitive filter by calendar name
